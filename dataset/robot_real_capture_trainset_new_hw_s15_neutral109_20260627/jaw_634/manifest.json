@@ -1,0 +1,49 @@
+{
+  "region": "jaw",
+  "sample_count": 634,
+  "generated_at": "2026-06-27T20:44:00",
+  "filters": {
+    "keep_primary_sampling_mode_only": true,
+    "exclude_anchor_and_anchor_transition": true,
+    "use_train_mask": true,
+    "first_jaw_min_quality_weight": 0.9
+  },
+  "sources": [
+    {
+      "run": "new_hw_full_20260627_01/new_hw_full_20260627_01_03_jaw_600",
+      "run_name": "new_hw_full_20260627_01_03_jaw_600",
+      "primary_mode": "scan",
+      "raw_rows": 617,
+      "selected_rows": 334,
+      "min_quality_weight": 0.9,
+      "quality_source": "dataset_capture\\diagnostics\\anchor_drift_new_hw_full_20260627_01_03_jaw_600_20260627_153257",
+      "note": "first jaw run: drop rows with quality_weight < 0.9"
+    },
+    {
+      "run": "new_hw_jaw_lower_upper_20260627_04/new_hw_jaw_lower_upper_20260627_04_01_jaw_300",
+      "run_name": "new_hw_jaw_lower_upper_20260627_04_01_jaw_300",
+      "primary_mode": "scan",
+      "raw_rows": 315,
+      "selected_rows": 300,
+      "min_quality_weight": null,
+      "quality_source": "dataset_capture\\diagnostics\\anchor_drift_new_hw_jaw_lower_upper_20260627_04_01_jaw_300_20260627_171159",
+      "note": ""
+    }
+  ],
+  "copied_diagnostics": [
+    {
+      "run_name": "new_hw_full_20260627_01_03_jaw_600",
+      "diagnostics": {
+        "anchor_drift": "dataset_capture\\diagnostics\\anchor_drift_new_hw_full_20260627_01_03_jaw_600_20260627_153257",
+        "alignment": "dataset_capture\\diagnostics\\alignment_new_hw_full_20260627_01_03_jaw_600_20260627_153257"
+      }
+    },
+    {
+      "run_name": "new_hw_jaw_lower_upper_20260627_04_01_jaw_300",
+      "diagnostics": {
+        "anchor_drift": "dataset_capture\\diagnostics\\anchor_drift_new_hw_jaw_lower_upper_20260627_04_01_jaw_300_20260627_171159",
+        "alignment": "dataset_capture\\diagnostics\\alignment_new_hw_jaw_lower_upper_20260627_04_01_jaw_300_20260627_171159"
+      }
+    }
+  ]
+}

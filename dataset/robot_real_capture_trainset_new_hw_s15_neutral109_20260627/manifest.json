@@ -1,0 +1,53 @@
+{
+  "name": "robot_real_capture_trainset_new_hw_s15_neutral109_20260627",
+  "generated_at": "2026-06-27T20:44:01",
+  "description": "Prepared new hardware dataset. First lower discarded; first jaw keeps quality_weight >= 0.9.",
+  "regions": [
+    {
+      "region": "baseline_scan",
+      "sample_count": 800,
+      "folder": "baseline_scan_800"
+    },
+    {
+      "region": "mouth_no_jaw",
+      "sample_count": 600,
+      "folder": "mouth_no_jaw_600"
+    },
+    {
+      "region": "jaw",
+      "sample_count": 634,
+      "folder": "jaw_634"
+    },
+    {
+      "region": "lower",
+      "sample_count": 1000,
+      "folder": "lower_1000"
+    },
+    {
+      "region": "brows",
+      "sample_count": 600,
+      "folder": "brows_600"
+    },
+    {
+      "region": "eyelids",
+      "sample_count": 600,
+      "folder": "eyelids_600"
+    },
+    {
+      "region": "eyeballs",
+      "sample_count": 600,
+      "folder": "eyeballs_600"
+    },
+    {
+      "region": "upper",
+      "sample_count": 600,
+      "folder": "upper_600"
+    }
+  ],
+  "discarded_runs": [
+    {
+      "run": "new_hw_full_20260627_01/new_hw_full_20260627_01_04_lower_1000",
+      "reason": "first lower run explicitly discarded by user"
+    }
+  ]
+}

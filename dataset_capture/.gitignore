@@ -1,0 +1,13 @@
+runs/*
+!runs/.gitkeep
+diagnostics/*
+!diagnostics/.gitkeep
+calibration_runs/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+*_remote/
+camera_probe_*/
+camera_mediapipe_check_*/
+limits_calibrated.json

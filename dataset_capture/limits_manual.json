@@ -1,0 +1,31 @@
+{
+  "_说明": "手动软限位配置。你只需要改 channels 里的 soft_min / neutral / soft_max / calibrated / notes。冻结通道会在 config.py 中强制 clamp 到 neutral；S20 脖子和 S21 当前无功能通道暂时冻结。",
+  "_冻结通道说明": {
+    "S20": "脖子通道，暂时冻结在 neutral=137；记录软限位但不参与本轮 lower/audio-mouth 采集。",
+    "S21": "当前无功能通道，暂时冻结在 neutral=178；原小范围 172/178/184，后续确认功能后再恢复采样/mapping。"
+  },
+
+  "channels": {
+    "S1": {"soft_min": 90, "neutral": 90, "soft_max": 150, "calibrated": true, "notes": "左眉毛眉尾。最大值对应眉毛抬起极限。"},
+    "S2": {"soft_min": 50, "neutral": 90, "soft_max": 90, "calibrated": true, "notes": "右眉毛眉尾。最小值对应眉毛抬起极限。"},
+    "S3": {"soft_min": 90, "neutral": 90, "soft_max": 135, "calibrated": true, "notes": "左眉毛眉心。最大对应对应眉毛抬起极限"},
+    "S4": {"soft_min": 60, "neutral": 90, "soft_max": 90, "calibrated": true, "notes": "右眉毛眉心。最小值对应眉毛抬起极限"},
+    "S5": {"soft_min": 90, "neutral": 105, "soft_max": 116, "calibrated": true, "notes": "左眼球通道，和 S6 耦合控制一只眼。"},
+    "S6": {"soft_min": 70, "neutral": 80, "soft_max": 108, "calibrated": true, "notes": "左眼球通道，和 S5 耦合控制一只眼。"},
+    "S7": {"soft_min": 69, "neutral": 85, "soft_max": 102, "calibrated": false, "notes": "右眼球通道，和S8耦合控制一只眼。"},
+    "S8": {"soft_min": 85, "neutral": 85, "soft_max": 105, "calibrated": false, "notes": "右眼球通道，和S7耦合控制一只眼。"},
+    "S9": {"soft_min": 25, "neutral": 65, "soft_max": 74, "calibrated": true, "notes": "右眼皮通道，最大值对应抬起最大，最小值闭合最大。"},
+    "S10": {"soft_min": 85, "neutral":102, "soft_max": 145, "calibrated": true, "notes": "左眼皮通道，最小值对应抬起最大，最大值闭合最大。"},
+    "S11": {"soft_min": 65, "neutral": 92, "soft_max": 92, "calibrated": true, "notes": "左脸颊通道(酒窝位置），最小值对应脸颊抬起最大"},
+    "S12": {"soft_min": 83, "neutral": 83, "soft_max": 115, "calibrated": true, "notes": "右脸颊通道（酒窝位置），最大值对应脸颊抬起最大"},
+    "S13": {"soft_min": 65, "neutral": 90, "soft_max": 113, "calibrated": true, "notes": "左嘴角控制1，最小值对应提嘴角最大"},
+    "S14": {"soft_min": 86, "neutral": 94, "soft_max": 106, "calibrated": true, "notes": "左嘴角控制2，最大值对应受向后拉嘴角最大"},
+    "S15": {"soft_min": 75, "neutral": 109, "soft_max": 111, "calibrated": true, "notes": "右嘴角控制1，最大值对应提嘴角最大"},
+    "S16": {"soft_min": 87, "neutral": 110, "soft_max": 110, "calibrated": true, "notes": "右嘴角控制2，最小值对应受向后拉嘴角最大"},
+    "S17": {"soft_min": 70, "neutral": 70, "soft_max": 108, "calibrated": true, "notes": "左嘴唇下侧，最大值对应嘴唇下侧拉动最大"},
+    "S18": {"soft_min": 62, "neutral": 62, "soft_max": 95, "calibrated": true, "notes": "右嘴唇下侧，最大值对应嘴唇下侧拉动最大"},
+    "S19": {"soft_min": 170, "neutral": 205, "soft_max": 205, "calibrated": false, "notes": "下巴嘴巴开合，最小值对应张嘴到最大，限值一定不能超过255"},
+    "S20": {"soft_min": 122, "neutral": 137, "soft_max": 147, "calibrated": true, "notes": "脖子左右通道"},
+    "S21": {"soft_min": 178, "neutral": 178, "soft_max": 178, "calibrated": false, "notes": "当前无用/未开放通道，暂时冻结在 neutral=178；原小范围 172/178/184，新硬件到位后恢复采样/mapping。"}
+  }
+}

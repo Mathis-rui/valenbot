@@ -1,0 +1,32 @@
+{
+  "region": "lower",
+  "sample_count": 1000,
+  "generated_at": "2026-06-27T20:44:00",
+  "filters": {
+    "keep_primary_sampling_mode_only": true,
+    "exclude_anchor_and_anchor_transition": true,
+    "use_train_mask": true,
+    "first_jaw_min_quality_weight": null
+  },
+  "sources": [
+    {
+      "run": "new_hw_jaw_lower_upper_20260627_04/new_hw_jaw_lower_upper_20260627_04_02_lower_1000",
+      "run_name": "new_hw_jaw_lower_upper_20260627_04_02_lower_1000",
+      "primary_mode": "random",
+      "raw_rows": 1016,
+      "selected_rows": 1000,
+      "min_quality_weight": null,
+      "quality_source": "dataset_capture\\diagnostics\\anchor_drift_new_hw_jaw_lower_upper_20260627_04_02_lower_1000_20260627_175600",
+      "note": "first lower run is intentionally discarded"
+    }
+  ],
+  "copied_diagnostics": [
+    {
+      "run_name": "new_hw_jaw_lower_upper_20260627_04_02_lower_1000",
+      "diagnostics": {
+        "anchor_drift": "dataset_capture\\diagnostics\\anchor_drift_new_hw_jaw_lower_upper_20260627_04_02_lower_1000_20260627_175600",
+        "alignment": "dataset_capture\\diagnostics\\alignment_new_hw_jaw_lower_upper_20260627_04_02_lower_1000_20260627_175600"
+      }
+    }
+  ]
+}

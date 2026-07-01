@@ -1,0 +1,32 @@
+{
+  "region": "mouth_no_jaw",
+  "sample_count": 600,
+  "generated_at": "2026-06-27T20:44:00",
+  "filters": {
+    "keep_primary_sampling_mode_only": true,
+    "exclude_anchor_and_anchor_transition": true,
+    "use_train_mask": true,
+    "first_jaw_min_quality_weight": null
+  },
+  "sources": [
+    {
+      "run": "new_hw_full_20260627_01/new_hw_full_20260627_01_02_mouth_no_jaw_600",
+      "run_name": "new_hw_full_20260627_01_02_mouth_no_jaw_600",
+      "primary_mode": "scan",
+      "raw_rows": 614,
+      "selected_rows": 600,
+      "min_quality_weight": null,
+      "quality_source": "dataset_capture\\diagnostics\\anchor_drift_new_hw_full_20260627_01_02_mouth_no_jaw_600_20260627_150525",
+      "note": ""
+    }
+  ],
+  "copied_diagnostics": [
+    {
+      "run_name": "new_hw_full_20260627_01_02_mouth_no_jaw_600",
+      "diagnostics": {
+        "anchor_drift": "dataset_capture\\diagnostics\\anchor_drift_new_hw_full_20260627_01_02_mouth_no_jaw_600_20260627_150525",
+        "alignment": "dataset_capture\\diagnostics\\alignment_new_hw_full_20260627_01_02_mouth_no_jaw_600_20260627_150525"
+      }
+    }
+  ]
+}

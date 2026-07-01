@@ -1,0 +1,130 @@
+{
+  "_doc": "机械眼视线标定. 方法: 上位机连杆IK几何(对应这套机械眼) + eyeballs_600数据标定(通道符号/视线中心). 软限位保持 limits_manual 不变.",
+  "ik": {
+    "L": 25.8,
+    "r": 11.5,
+    "ball_radius": 6.5,
+    "S_offset_y": 18.0,
+    "formula": "见 微表情策略/眼球通道解算.md inverse_eye(theta,psi)->(beta1,beta2), 单位度",
+    "axis": "theta=上下(pitch), psi=左右(yaw); 数据标定确认本征轴即 theta=pitch,psi=yaw, 不做文档的 visual_eye_to_ik 轴交换"
+  },
+  "channel_map": {
+    "left_eye": {
+      "beta1": "S5",
+      "beta2": "S6"
+    },
+    "right_eye": {
+      "beta1": "S7",
+      "beta2": "S8"
+    },
+    "_note": "左右眼共用同一 (theta,psi), 故天然共轭"
+  },
+  "sign": {
+    "beta1": 1,
+    "beta2": -1,
+    "_note": "servo = center + sign*beta. 数据标定: beta1(+)->S5/S7, beta2(-)->S6/S8. 第二电机反向, 与文档默认 +beta 不同. 实机用上位机 Swap/Reverse 复核."
+  },
+  "gaze_center_servo": {
+    "_doc": "视线零点(正视前方)电机值. 实机校准(2026-06-29): 正视ψ=-9; 左眼下偏3°; 右眼右偏2°(S7/S8)对齐左眼.",
+    "use": "calibrated",
+    "calibrated": {
+      "S5": 100,
+      "S6": 82,
+      "S7": 81,
+      "S8": 91
+    },
+    "default_midpoint": {
+      "S5": 103,
+      "S6": 89,
+      "S7": 85.5,
+      "S8": 95
+    },
+    "_data_derived_UNRELIABLE": {
+      "eyeLook_bs": {
+        "S5": 104,
+        "S6": 87,
+        "S7": 89,
+        "S8": 90
+      },
+      "iris_landmark": {
+        "S5": 104.7,
+        "S6": 85.5,
+        "S7": 90.4,
+        "S8": 93.1
+      },
+      "why_unreliable": "MediaPipe 在机械眼上 gaze 绝对零点有系统偏置; 虹膜法拟合 R² 仅 0.07-0.34. 高 R² 的 eyeLook 法只保证斜率(符号/解耦)可信, 截距(中心)不可信. 故中心不用数据反推, 用几何中点."
+    },
+    "capture_neutral_NOT_center": {
+      "S5": 105,
+      "S6": 80,
+      "S7": 85,
+      "S8": 85
+    }
+  },
+  "soft_limits_unchanged": {
+    "S5": [
+      90,
+      116
+    ],
+    "S6": [
+      70,
+      108
+    ],
+    "S7": [
+      69,
+      102
+    ],
+    "S8": [
+      85,
+      105
+    ]
+  },
+  "usable_range": {
+    "max_symmetric_angle_deg_calibrated_center": 8.5,
+    "max_symmetric_angle_deg_midpoint_center": 9.0,
+    "_note": "软限位内可对称全空间转动最大视线角. 实机校准中心(psi=-9°)得 ±8.5°, 足够生命感微动与对话视线游移."
+  },
+  "calibration_source": "dataset_capture/diagnostics/new_hw_jaw_lower_upper_20260627_04/eyeballs_600_dataset.npz (610样本 S5-S8独立联动, MediaPipe eyeLook 作视线参考, 线性R²0.85-0.93, IK符号验证 score 左1.50/右1.73)",
+  "eyelid_blink": {
+    "_doc": "眼皮电机-状态标定. 2026-06-29 用户手动实机测定(左右闭合度对齐), 替代 eyelids_600 数据推断.",
+    "physical_note": "电机到底也只半闭(机械极限); 右眼皮S9比左眼皮S10闭合弱; 闭合非线性(前段快,后段饱和).",
+    "direction": {
+      "S9_right": "越小越闭(soft 25-74)",
+      "S10_left": "越大越闭(soft 85-145)"
+    },
+    "closure_map": {
+      "_note": "闭合度c -> (S9右,S10左) 左右对齐. 用户手测 1/3,1/2,2/3 三点+全闭; 睁(c=0)=抬起最大(soft极限).",
+      "open_c0.0": {
+        "S9": 74,
+        "S10": 85
+      },
+      "third_c0.33": {
+        "S9": 65,
+        "S10": 98
+      },
+      "half_c0.5": {
+        "S9": 56,
+        "S10": 110
+      },
+      "twothird_c0.67": {
+        "S9": 45,
+        "S10": 117
+      },
+      "closed_c1.0": {
+        "S9": 25,
+        "S10": 137
+      }
+    },
+    "open_baseline": {
+      "S9": 74,
+      "S10": 85,
+      "_note": "睁眼=抬起最大; 若太瞪可调(S9降/S10升往放松)"
+    },
+    "closed_target": {
+      "S9": 25,
+      "S10": 137
+    },
+    "blink_types": "standard(闭80/睁260ms) | slow(慢+闭眼停顿) | double(双眨). 半眨已去(看不出).",
+    "source": "用户手动实机标定 2026-06-29 (左右三点对齐)"
+  }
+}

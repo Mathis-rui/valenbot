@@ -1,0 +1,242 @@
+# ----------------------------------------------------------------------
+# Default policy
+# ----------------------------------------------------------------------
+# Ignore everything by default. Only explicitly whitelisted project files,
+# project folders, Markdown docs, demo runtime assets, and the selected
+# first forward-model real-capture dataset are committed.
+*
+!*/
+!.gitignore
+!.gitattributes
+!*.md
+!**/*.md
+
+
+# ----------------------------------------------------------------------
+# Project source folders to keep
+# ----------------------------------------------------------------------
+!dataset_capture/**
+!mapping_model/**
+!demo/**
+!microexpression/**
+!project_memory/**
+
+# Morpheus main checkpoint is larger than GitHub LFS single-file limit.
+# Keep it local/external and place it at this path before running demo.
+demo/models/morpheus/model.pth
+
+
+# ----------------------------------------------------------------------
+# Dataset policy
+# ----------------------------------------------------------------------
+# Keep only:
+# - dataset Markdown docs
+# - first forward-model real robot capture trainset
+#
+# Ignore all other Morpheus targets, pseudo datasets, reports, public audio,
+# demo caches, and generated analysis data under dataset/.
+dataset/**
+!dataset/
+!dataset/**/
+!dataset/**/*.md
+!dataset/robot_real_capture_trainset_new_hw_s15_neutral109_20260627/**
+
+
+# ----------------------------------------------------------------------
+# Local/external large folders
+# ----------------------------------------------------------------------
+# Upstream Morpheus source/cache is not committed. The demo folder carries
+# the minimal Morpheus runtime and required model assets.
+Morpheus-Software/
+Morpheus-Software/**
+
+# Local binary app/tooling.
+上位机/
+上位机/**
+
+
+# ----------------------------------------------------------------------
+# Archives
+# ----------------------------------------------------------------------
+# Historical run/model archives are local. Keep Markdown notes only.
+run_archive/**
+!run_archive/
+!run_archive/**/
+!run_archive/**/*.md
+
+model_archive/**
+!model_archive/
+!model_archive/**/
+!model_archive/**/*.md
+
+
+# ----------------------------------------------------------------------
+# Runtime outputs in whitelisted folders
+# ----------------------------------------------------------------------
+demo/outputs/**
+!demo/outputs/
+!demo/outputs/.gitkeep
+
+dataset_capture/runs/**
+!dataset_capture/runs/
+!dataset_capture/runs/.gitkeep
+
+dataset_capture/diagnostics/**
+!dataset_capture/diagnostics/
+!dataset_capture/diagnostics/.gitkeep
+
+mapping_model/**/reports/**
+mapping_model/**/outputs/**
+mapping_model/**/runs/**
+mapping_model/**/checkpoints/**
+
+microexpression/**/outputs/**
+microexpression/**/runs/**
+microexpression/**/captures/**
+microexpression/**/recordings/**
+
+
+# ----------------------------------------------------------------------
+# OS metadata: macOS / Windows / Linux desktops
+# ----------------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.Spotlight-V100/
+.Trashes/
+.fseventsd/
+
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+
+*~
+.directory
+.Trash-*/
+
+
+# ----------------------------------------------------------------------
+# Editor / IDE state
+# ----------------------------------------------------------------------
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+.fleet/
+.zed/
+
+*.swp
+*.swo
+*.swn
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+
+
+# ----------------------------------------------------------------------
+# Python caches and environments
+# ----------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+.Python
+.venv/
+venv/
+env/
+ENV/
+.env
+.env.*
+!.env.example
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+.hypothesis/
+.ipynb_checkpoints/
+
+build/
+dist/
+site/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+
+# ----------------------------------------------------------------------
+# Node / frontend tooling caches, if collaborators add local tooling
+# ----------------------------------------------------------------------
+node_modules/
+.npm/
+.pnpm-store/
+.yarn/
+.yarn-cache/
+.parcel-cache/
+.next/
+.nuxt/
+.vite/
+coverage/
+
+
+# ----------------------------------------------------------------------
+# ML / training / experiment outputs
+# ----------------------------------------------------------------------
+wandb/
+mlruns/
+lightning_logs/
+tensorboard/
+tb_logs/
+events.out.tfevents*
+*.ckpt
+*.onnx
+*.engine
+
+
+# ----------------------------------------------------------------------
+# Logs and process files
+# ----------------------------------------------------------------------
+*.log
+*.pid
+*.seed
+*.pid.lock
+*.stackdump
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+
+# ----------------------------------------------------------------------
+# Temporary folders and package artifacts
+# ----------------------------------------------------------------------
+.cache/
+.tmp/
+tmp/
+temp/
+logs/
+outputs/
+output/
+results/
+artifacts/
+
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+*.gz

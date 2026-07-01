@@ -1,0 +1,1083 @@
+{
+  "version": "scale_adapter_emotiontalk_v2_detail",
+  "created_from": "/Users/ray/Developer/mapping/mapping_model/morpheus_adapter_pseudo_inverse/reports/scale_mapping_emotiontalk_v1/lower/scale_mapping_candidates.json",
+  "source_morpheus_frames": 69959,
+  "neutral_strategy": {
+    "robot_neutral_delta": 0.0,
+    "morpheus_neutral_value": 0.0,
+    "choice": "global_zero_with_per_feature_deadzone",
+    "reason": "Robot dataset is already delta-normalized by hardware baseline. Morpheus BS is treated as raw expression intensity, so canonical neutral is 0. Per-feature deadzone absorbs raw Morpheus residual bias without per-audio baseline picking."
+  },
+  "scale_strategy": {
+    "positive_deadzone": "see deadzone_profile/lower_deadzone/upper_deadzone",
+    "deadzone_profile": "speech_detail",
+    "lower_deadzone": "positive Morpheus p5, min 0.005",
+    "upper_deadzone": "positive Morpheus p10, min 0.01",
+    "positive_high": "positive Morpheus p99",
+    "robot_target": "robot delta top3/bottom3 mean selected by reachable direction",
+    "negative_mapping": "disabled except bidirectional eyeBlink features from analysis report",
+    "gamma": 1.0
+  },
+  "weak_robot_policy": {
+    "policy": "very_low_weight_remap",
+    "direct_target_weight": 0.0,
+    "max_total_weight_per_source": 0.02,
+    "semantics": "For a weak source feature, compute source normalized activation from its own Morpheus deadzone/high, then add weight * activation to the target feature's normalized activation before target robot scaling. Weak source direct target remains zero.",
+    "remap_features": {
+      "mouthFrownLeft": {
+        "direct_target_enabled": false,
+        "direct_target_weight": 0.0,
+        "source_morpheus_deadzone": 0.005,
+        "source_morpheus_high": 0.18022248148918152,
+        "total_weight": 0.018,
+        "remaps": [
+          {
+            "target": "mouthPucker",
+            "weight": 0.01
+          },
+          {
+            "target": "mouthRollLower",
+            "weight": 0.005
+          },
+          {
+            "target": "mouthShrugLower",
+            "weight": 0.003
+          }
+        ]
+      },
+      "mouthFrownRight": {
+        "direct_target_enabled": false,
+        "direct_target_weight": 0.0,
+        "source_morpheus_deadzone": 0.005,
+        "source_morpheus_high": 0.16452567279338837,
+        "total_weight": 0.018,
+        "remaps": [
+          {
+            "target": "mouthPucker",
+            "weight": 0.01
+          },
+          {
+            "target": "mouthRollLower",
+            "weight": 0.005
+          },
+          {
+            "target": "mouthShrugLower",
+            "weight": 0.003
+          }
+        ]
+      },
+      "mouthStretchLeft": {
+        "direct_target_enabled": false,
+        "direct_target_weight": 0.0,
+        "source_morpheus_deadzone": 0.10839802771806717,
+        "source_morpheus_high": 0.2861056327819824,
+        "total_weight": 0.016,
+        "remaps": [
+          {
+            "target": "jawOpen",
+            "weight": 0.012
+          },
+          {
+            "target": "mouthLowerDownRight",
+            "weight": 0.004
+          }
+        ]
+      },
+      "mouthStretchRight": {
+        "direct_target_enabled": false,
+        "direct_target_weight": 0.0,
+        "source_morpheus_deadzone": 0.10229339450597763,
+        "source_morpheus_high": 0.26977530121803284,
+        "total_weight": 0.016,
+        "remaps": [
+          {
+            "target": "jawOpen",
+            "weight": 0.012
+          },
+          {
+            "target": "mouthLowerDownRight",
+            "weight": 0.004
+          }
+        ]
+      },
+      "mouthUpperUpLeft": {
+        "direct_target_enabled": false,
+        "direct_target_weight": 0.0,
+        "source_morpheus_deadzone": 0.03054853342473507,
+        "source_morpheus_high": 0.28037402033805847,
+        "total_weight": 0.015,
+        "remaps": [
+          {
+            "target": "mouthShrugUpper",
+            "weight": 0.012
+          },
+          {
+            "target": "mouthLowerDownRight",
+            "weight": 0.003
+          }
+        ]
+      },
+      "mouthUpperUpRight": {
+        "direct_target_enabled": false,
+        "direct_target_weight": 0.0,
+        "source_morpheus_deadzone": 0.031493790447711945,
+        "source_morpheus_high": 0.28071117401123047,
+        "total_weight": 0.015,
+        "remaps": [
+          {
+            "target": "mouthShrugUpper",
+            "weight": 0.012
+          },
+          {
+            "target": "mouthLowerDownRight",
+            "weight": 0.003
+          }
+        ]
+      },
+      "mouthLowerDownLeft": {
+        "direct_target_enabled": false,
+        "direct_target_weight": 0.0,
+        "source_morpheus_deadzone": 0.059109076857566833,
+        "source_morpheus_high": 0.6316446661949158,
+        "total_weight": 0.02,
+        "remaps": [
+          {
+            "target": "mouthLowerDownRight",
+            "weight": 0.015
+          },
+          {
+            "target": "jawOpen",
+            "weight": 0.005
+          }
+        ]
+      }
+    }
+  },
+  "summary": {
+    "features": 24,
+    "status_counts": {
+      "ok": 17,
+      "weak_robot": 7
+    },
+    "map_type_counts": {
+      "positive_to_robot_positive": 15,
+      "zero_only": 7,
+      "positive_to_robot_negative": 2
+    },
+    "weak_remap_sources": 7
+  },
+  "features": {
+    "jawOpen": {
+      "status": "ok",
+      "map_type": "positive_to_robot_positive",
+      "direct_target_enabled": true,
+      "neutral": {
+        "morpheus_value": 0.0,
+        "robot_delta": 0.0,
+        "selection": "global_zero_with_per_feature_deadzone"
+      },
+      "positive": {
+        "enabled": true,
+        "morpheus_deadzone": 0.01785503700375557,
+        "morpheus_high": 0.4389548897743225,
+        "robot_target_delta": 0.4088004529476166,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((x-deadzone)/(high-deadzone),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "negative": {
+        "enabled": false,
+        "morpheus_deadzone_abs": 0.01,
+        "morpheus_high_abs": 0.0230289027094841,
+        "robot_target_delta": 0.0,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((-x-deadzone_abs)/(high_abs-deadzone_abs),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "stats": {
+        "morpheus_p1": 0.0047348905354738235,
+        "morpheus_p10": 0.02628069370985031,
+        "morpheus_p50": 0.08221867680549622,
+        "morpheus_p90": 0.2283993810415268,
+        "morpheus_p99": 0.43866193294525146,
+        "robot_bottom3_mean": -0.003906699363142252,
+        "robot_top3_mean": 0.4088004529476166,
+        "robot_p99": 0.3285870850086212
+      }
+    },
+    "mouthClose": {
+      "status": "ok",
+      "map_type": "positive_to_robot_positive",
+      "direct_target_enabled": true,
+      "neutral": {
+        "morpheus_value": 0.0,
+        "robot_delta": 0.0,
+        "selection": "global_zero_with_per_feature_deadzone"
+      },
+      "positive": {
+        "enabled": true,
+        "morpheus_deadzone": 0.01373794674873352,
+        "morpheus_high": 0.17023609578609467,
+        "robot_target_delta": 0.021605372428894043,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((x-deadzone)/(high-deadzone),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "negative": {
+        "enabled": false,
+        "morpheus_deadzone_abs": 0.01,
+        "morpheus_high_abs": 0.014559924602508545,
+        "robot_target_delta": 0.0,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((-x-deadzone_abs)/(high_abs-deadzone_abs),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "stats": {
+        "morpheus_p1": 0.005579397082328796,
+        "morpheus_p10": 0.018431931734085083,
+        "morpheus_p50": 0.04037249833345413,
+        "morpheus_p90": 0.09002220630645752,
+        "morpheus_p99": 0.17021465301513672,
+        "robot_bottom3_mean": -0.0007704833406023681,
+        "robot_top3_mean": 0.021605372428894043,
+        "robot_p99": 0.01640007086098194
+      }
+    },
+    "mouthFunnel": {
+      "status": "ok",
+      "map_type": "positive_to_robot_positive",
+      "direct_target_enabled": true,
+      "neutral": {
+        "morpheus_value": 0.0,
+        "robot_delta": 0.0,
+        "selection": "global_zero_with_per_feature_deadzone"
+      },
+      "positive": {
+        "enabled": true,
+        "morpheus_deadzone": 0.09415708482265472,
+        "morpheus_high": 0.3210693895816803,
+        "robot_target_delta": 0.08802502602338791,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((x-deadzone)/(high-deadzone),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "negative": {
+        "enabled": false,
+        "morpheus_deadzone_abs": 0.01,
+        "morpheus_high_abs": 0.015024453401565552,
+        "robot_target_delta": 0.0,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((-x-deadzone_abs)/(high_abs-deadzone_abs),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "stats": {
+        "morpheus_p1": 0.0708596259355545,
+        "morpheus_p10": 0.1057346984744072,
+        "morpheus_p50": 0.15235398709774017,
+        "morpheus_p90": 0.22802293300628662,
+        "morpheus_p99": 0.3210669457912445,
+        "robot_bottom3_mean": -0.0003843431768473238,
+        "robot_top3_mean": 0.08802502602338791,
+        "robot_p99": 0.07260578870773315
+      }
+    },
+    "mouthPucker": {
+      "status": "ok",
+      "map_type": "positive_to_robot_positive",
+      "direct_target_enabled": true,
+      "neutral": {
+        "morpheus_value": 0.0,
+        "robot_delta": 0.0,
+        "selection": "global_zero_with_per_feature_deadzone"
+      },
+      "positive": {
+        "enabled": true,
+        "morpheus_deadzone": 0.03136155754327774,
+        "morpheus_high": 0.41776832938194275,
+        "robot_target_delta": 0.8739392161369324,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((x-deadzone)/(high-deadzone),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "negative": {
+        "enabled": false,
+        "morpheus_deadzone_abs": 0.01,
+        "morpheus_high_abs": 0.0297805517911911,
+        "robot_target_delta": 0.0,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((-x-deadzone_abs)/(high_abs-deadzone_abs),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "stats": {
+        "morpheus_p1": 0.01881159469485283,
+        "morpheus_p10": 0.040093403309583664,
+        "morpheus_p50": 0.0905206948518753,
+        "morpheus_p90": 0.22140543162822723,
+        "morpheus_p99": 0.41776102781295776,
+        "robot_bottom3_mean": -0.08443135768175125,
+        "robot_top3_mean": 0.8739392161369324,
+        "robot_p99": 0.8245642781257629
+      }
+    },
+    "mouthSmileLeft": {
+      "status": "ok",
+      "map_type": "positive_to_robot_positive",
+      "direct_target_enabled": true,
+      "neutral": {
+        "morpheus_value": 0.0,
+        "robot_delta": 0.0,
+        "selection": "global_zero_with_per_feature_deadzone"
+      },
+      "positive": {
+        "enabled": true,
+        "morpheus_deadzone": 0.028630483895540237,
+        "morpheus_high": 0.6542314291000366,
+        "robot_target_delta": 0.021422019228339195,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((x-deadzone)/(high-deadzone),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "negative": {
+        "enabled": false,
+        "morpheus_deadzone_abs": 0.01,
+        "morpheus_high_abs": 0.022859113290905952,
+        "robot_target_delta": 0.0,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((-x-deadzone_abs)/(high_abs-deadzone_abs),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "stats": {
+        "morpheus_p1": 0.0064896875992417336,
+        "morpheus_p10": 0.051243528723716736,
+        "morpheus_p50": 0.2058974802494049,
+        "morpheus_p90": 0.4410557746887207,
+        "morpheus_p99": 0.6541902422904968,
+        "robot_bottom3_mean": -4.782814357895404e-05,
+        "robot_top3_mean": 0.021422019228339195,
+        "robot_p99": 0.002444516634568572
+      }
+    },
+    "mouthSmileRight": {
+      "status": "ok",
+      "map_type": "positive_to_robot_positive",
+      "direct_target_enabled": true,
+      "neutral": {
+        "morpheus_value": 0.0,
+        "robot_delta": 0.0,
+        "selection": "global_zero_with_per_feature_deadzone"
+      },
+      "positive": {
+        "enabled": true,
+        "morpheus_deadzone": 0.03331328183412552,
+        "morpheus_high": 0.6505838632583618,
+        "robot_target_delta": 0.014162291772663593,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((x-deadzone)/(high-deadzone),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "negative": {
+        "enabled": false,
+        "morpheus_deadzone_abs": 0.01,
+        "morpheus_high_abs": 0.01783948577940464,
+        "robot_target_delta": 0.0,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((-x-deadzone_abs)/(high_abs-deadzone_abs),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "stats": {
+        "morpheus_p1": 0.009912839159369469,
+        "morpheus_p10": 0.05645674467086792,
+        "morpheus_p50": 0.20871219038963318,
+        "morpheus_p90": 0.4398878514766693,
+        "morpheus_p99": 0.6505272388458252,
+        "robot_bottom3_mean": -5.6211400078609586e-05,
+        "robot_top3_mean": 0.014162291772663593,
+        "robot_p99": 0.0014975005760788918
+      }
+    },
+    "mouthFrownLeft": {
+      "status": "weak_robot",
+      "map_type": "zero_only",
+      "direct_target_enabled": false,
+      "neutral": {
+        "morpheus_value": 0.0,
+        "robot_delta": 0.0,
+        "selection": "global_zero_with_per_feature_deadzone"
+      },
+      "positive": {
+        "enabled": false,
+        "morpheus_deadzone": 0.005,
+        "morpheus_high": 0.18022248148918152,
+        "robot_target_delta": 0.0005525069427676499,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((x-deadzone)/(high-deadzone),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "negative": {
+        "enabled": false,
+        "morpheus_deadzone_abs": 0.01,
+        "morpheus_high_abs": 0.009564995765686035,
+        "robot_target_delta": 0.0,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((-x-deadzone_abs)/(high_abs-deadzone_abs),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "stats": {
+        "morpheus_p1": -0.006472168490290642,
+        "morpheus_p10": -0.0016524509992450476,
+        "morpheus_p50": 0.009182743728160858,
+        "morpheus_p90": 0.051590315997600555,
+        "morpheus_p99": 0.16953927278518677,
+        "robot_bottom3_mean": -3.6963989259675145e-05,
+        "robot_top3_mean": 0.0005525069427676499,
+        "robot_p99": 0.0001739668077789247
+      }
+    },
+    "mouthFrownRight": {
+      "status": "weak_robot",
+      "map_type": "zero_only",
+      "direct_target_enabled": false,
+      "neutral": {
+        "morpheus_value": 0.0,
+        "robot_delta": 0.0,
+        "selection": "global_zero_with_per_feature_deadzone"
+      },
+      "positive": {
+        "enabled": false,
+        "morpheus_deadzone": 0.005,
+        "morpheus_high": 0.16452567279338837,
+        "robot_target_delta": 0.0008558821864426136,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((x-deadzone)/(high-deadzone),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "negative": {
+        "enabled": false,
+        "morpheus_deadzone_abs": 0.01,
+        "morpheus_high_abs": 0.008912217803299427,
+        "robot_target_delta": 0.0,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((-x-deadzone_abs)/(high_abs-deadzone_abs),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "stats": {
+        "morpheus_p1": -0.005430895369499922,
+        "morpheus_p10": -0.0009800480911508203,
+        "morpheus_p50": 0.00940451119095087,
+        "morpheus_p90": 0.0482904389500618,
+        "morpheus_p99": 0.15597444772720337,
+        "robot_bottom3_mean": -5.2155868615955114e-05,
+        "robot_top3_mean": 0.0008558821864426136,
+        "robot_p99": 0.00028832495445385575
+      }
+    },
+    "mouthDimpleLeft": {
+      "status": "ok",
+      "map_type": "positive_to_robot_positive",
+      "direct_target_enabled": true,
+      "neutral": {
+        "morpheus_value": 0.0,
+        "robot_delta": 0.0,
+        "selection": "global_zero_with_per_feature_deadzone"
+      },
+      "positive": {
+        "enabled": true,
+        "morpheus_deadzone": 0.026254914700984955,
+        "morpheus_high": 0.20440739393234253,
+        "robot_target_delta": 0.5075302720069885,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((x-deadzone)/(high-deadzone),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "negative": {
+        "enabled": false,
+        "morpheus_deadzone_abs": 0.01,
+        "morpheus_high_abs": 0.006425540428608656,
+        "robot_target_delta": 0.0,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((-x-deadzone_abs)/(high_abs-deadzone_abs),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "stats": {
+        "morpheus_p1": 0.017717065289616585,
+        "morpheus_p10": 0.030961140990257263,
+        "morpheus_p50": 0.05170903727412224,
+        "morpheus_p90": 0.09676253795623779,
+        "morpheus_p99": 0.2043992429971695,
+        "robot_bottom3_mean": -0.006566302385181189,
+        "robot_top3_mean": 0.5075302720069885,
+        "robot_p99": 0.28381985425949097
+      }
+    },
+    "mouthDimpleRight": {
+      "status": "ok",
+      "map_type": "positive_to_robot_positive",
+      "direct_target_enabled": true,
+      "neutral": {
+        "morpheus_value": 0.0,
+        "robot_delta": 0.0,
+        "selection": "global_zero_with_per_feature_deadzone"
+      },
+      "positive": {
+        "enabled": true,
+        "morpheus_deadzone": 0.026709115132689476,
+        "morpheus_high": 0.20233631134033203,
+        "robot_target_delta": 0.046627920120954514,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((x-deadzone)/(high-deadzone),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "negative": {
+        "enabled": false,
+        "morpheus_deadzone_abs": 0.01,
+        "morpheus_high_abs": 0.013411780819296837,
+        "robot_target_delta": 0.0,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((-x-deadzone_abs)/(high_abs-deadzone_abs),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "stats": {
+        "morpheus_p1": 0.018531663343310356,
+        "morpheus_p10": 0.03148491308093071,
+        "morpheus_p50": 0.05226811021566391,
+        "morpheus_p90": 0.097051240503788,
+        "morpheus_p99": 0.202335387468338,
+        "robot_bottom3_mean": -0.014173279516398907,
+        "robot_top3_mean": 0.046627920120954514,
+        "robot_p99": 0.008439246565103531
+      }
+    },
+    "mouthStretchLeft": {
+      "status": "weak_robot",
+      "map_type": "zero_only",
+      "direct_target_enabled": false,
+      "neutral": {
+        "morpheus_value": 0.0,
+        "robot_delta": 0.0,
+        "selection": "global_zero_with_per_feature_deadzone"
+      },
+      "positive": {
+        "enabled": false,
+        "morpheus_deadzone": 0.10839802771806717,
+        "morpheus_high": 0.2861056327819824,
+        "robot_target_delta": 0.003587557701393962,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((x-deadzone)/(high-deadzone),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "negative": {
+        "enabled": false,
+        "morpheus_deadzone_abs": 0.01,
+        "morpheus_high_abs": 0.00441434932872653,
+        "robot_target_delta": 0.0,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((-x-deadzone_abs)/(high_abs-deadzone_abs),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "stats": {
+        "morpheus_p1": 0.09406430274248123,
+        "morpheus_p10": 0.11677975207567215,
+        "morpheus_p50": 0.15315373241901398,
+        "morpheus_p90": 0.21011552214622498,
+        "morpheus_p99": 0.2861054837703705,
+        "robot_bottom3_mean": -7.292505324585363e-05,
+        "robot_top3_mean": 0.003587557701393962,
+        "robot_p99": 0.0009843247244134545
+      }
+    },
+    "mouthStretchRight": {
+      "status": "weak_robot",
+      "map_type": "zero_only",
+      "direct_target_enabled": false,
+      "neutral": {
+        "morpheus_value": 0.0,
+        "robot_delta": 0.0,
+        "selection": "global_zero_with_per_feature_deadzone"
+      },
+      "positive": {
+        "enabled": false,
+        "morpheus_deadzone": 0.10229339450597763,
+        "morpheus_high": 0.26977530121803284,
+        "robot_target_delta": 0.004732118453830481,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((x-deadzone)/(high-deadzone),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "negative": {
+        "enabled": false,
+        "morpheus_deadzone_abs": 0.01,
+        "morpheus_high_abs": 0.0,
+        "robot_target_delta": 0.0,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((-x-deadzone_abs)/(high_abs-deadzone_abs),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "stats": {
+        "morpheus_p1": 0.08903177827596664,
+        "morpheus_p10": 0.1102645993232727,
+        "morpheus_p50": 0.1443735659122467,
+        "morpheus_p90": 0.1981160193681717,
+        "morpheus_p99": 0.26977530121803284,
+        "robot_bottom3_mean": -0.0003175614110659808,
+        "robot_top3_mean": 0.004732118453830481,
+        "robot_p99": 0.0012702466920018196
+      }
+    },
+    "mouthPressLeft": {
+      "status": "ok",
+      "map_type": "positive_to_robot_positive",
+      "direct_target_enabled": true,
+      "neutral": {
+        "morpheus_value": 0.0,
+        "robot_delta": 0.0,
+        "selection": "global_zero_with_per_feature_deadzone"
+      },
+      "positive": {
+        "enabled": true,
+        "morpheus_deadzone": 0.01849239319562912,
+        "morpheus_high": 0.08548927307128906,
+        "robot_target_delta": 0.4519740641117096,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((x-deadzone)/(high-deadzone),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "negative": {
+        "enabled": false,
+        "morpheus_deadzone_abs": 0.01,
+        "morpheus_high_abs": 0.004451679531484842,
+        "robot_target_delta": 0.0,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((-x-deadzone_abs)/(high_abs-deadzone_abs),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "stats": {
+        "morpheus_p1": 0.013059025630354881,
+        "morpheus_p10": 0.021423133090138435,
+        "morpheus_p50": 0.033912718296051025,
+        "morpheus_p90": 0.05471357703208923,
+        "morpheus_p99": 0.08548907935619354,
+        "robot_bottom3_mean": -0.0357988141477108,
+        "robot_top3_mean": 0.4519740641117096,
+        "robot_p99": 0.2194412350654602
+      }
+    },
+    "mouthPressRight": {
+      "status": "ok",
+      "map_type": "positive_to_robot_positive",
+      "direct_target_enabled": true,
+      "neutral": {
+        "morpheus_value": 0.0,
+        "robot_delta": 0.0,
+        "selection": "global_zero_with_per_feature_deadzone"
+      },
+      "positive": {
+        "enabled": true,
+        "morpheus_deadzone": 0.022291386500000954,
+        "morpheus_high": 0.0937175378203392,
+        "robot_target_delta": 0.13522972166538239,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((x-deadzone)/(high-deadzone),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "negative": {
+        "enabled": false,
+        "morpheus_deadzone_abs": 0.01,
+        "morpheus_high_abs": 0.000326245411997661,
+        "robot_target_delta": 0.0,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((-x-deadzone_abs)/(high_abs-deadzone_abs),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "stats": {
+        "morpheus_p1": 0.016905860975384712,
+        "morpheus_p10": 0.025351539254188538,
+        "morpheus_p50": 0.03879460319876671,
+        "morpheus_p90": 0.06088283658027649,
+        "morpheus_p99": 0.09371624886989594,
+        "robot_bottom3_mean": -0.04625283554196358,
+        "robot_top3_mean": 0.13522972166538239,
+        "robot_p99": 0.019754301756620407
+      }
+    },
+    "mouthRollUpper": {
+      "status": "ok",
+      "map_type": "positive_to_robot_positive",
+      "direct_target_enabled": true,
+      "neutral": {
+        "morpheus_value": 0.0,
+        "robot_delta": 0.0,
+        "selection": "global_zero_with_per_feature_deadzone"
+      },
+      "positive": {
+        "enabled": true,
+        "morpheus_deadzone": 0.02222331427037716,
+        "morpheus_high": 0.14198364317417145,
+        "robot_target_delta": 0.279248982667923,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((x-deadzone)/(high-deadzone),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "negative": {
+        "enabled": false,
+        "morpheus_deadzone_abs": 0.01,
+        "morpheus_high_abs": 0.014351128600537777,
+        "robot_target_delta": 0.0,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((-x-deadzone_abs)/(high_abs-deadzone_abs),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "stats": {
+        "morpheus_p1": 0.013293975032866001,
+        "morpheus_p10": 0.027015266939997673,
+        "morpheus_p50": 0.05031074956059456,
+        "morpheus_p90": 0.09158232063055038,
+        "morpheus_p99": 0.14195309579372406,
+        "robot_bottom3_mean": -0.015265989117324352,
+        "robot_top3_mean": 0.279248982667923,
+        "robot_p99": 0.23190025985240936
+      }
+    },
+    "mouthRollLower": {
+      "status": "ok",
+      "map_type": "positive_to_robot_negative",
+      "direct_target_enabled": true,
+      "neutral": {
+        "morpheus_value": 0.0,
+        "robot_delta": 0.0,
+        "selection": "global_zero_with_per_feature_deadzone"
+      },
+      "positive": {
+        "enabled": true,
+        "morpheus_deadzone": 0.02150893770158291,
+        "morpheus_high": 0.1544414609670639,
+        "robot_target_delta": -0.05136774852871895,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((x-deadzone)/(high-deadzone),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "negative": {
+        "enabled": false,
+        "morpheus_deadzone_abs": 0.01,
+        "morpheus_high_abs": 0.0035308951046317816,
+        "robot_target_delta": 0.0,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((-x-deadzone_abs)/(high_abs-deadzone_abs),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "stats": {
+        "morpheus_p1": 0.014408985152840614,
+        "morpheus_p10": 0.02555929124355316,
+        "morpheus_p50": 0.045213453471660614,
+        "morpheus_p90": 0.08230172097682953,
+        "morpheus_p99": 0.1544354259967804,
+        "robot_bottom3_mean": -0.05136774852871895,
+        "robot_top3_mean": 0.03214007616043091,
+        "robot_p99": 0.018322451040148735
+      }
+    },
+    "mouthShrugUpper": {
+      "status": "ok",
+      "map_type": "positive_to_robot_positive",
+      "direct_target_enabled": true,
+      "neutral": {
+        "morpheus_value": 0.0,
+        "robot_delta": 0.0,
+        "selection": "global_zero_with_per_feature_deadzone"
+      },
+      "positive": {
+        "enabled": true,
+        "morpheus_deadzone": 0.06794770807027817,
+        "morpheus_high": 0.3607274293899536,
+        "robot_target_delta": 0.04951801896095276,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((x-deadzone)/(high-deadzone),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "negative": {
+        "enabled": false,
+        "morpheus_deadzone_abs": 0.01,
+        "morpheus_high_abs": 0.020756356418132782,
+        "robot_target_delta": 0.0,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((-x-deadzone_abs)/(high_abs-deadzone_abs),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "stats": {
+        "morpheus_p1": 0.044227711856365204,
+        "morpheus_p10": 0.08341734111309052,
+        "morpheus_p50": 0.16383880376815796,
+        "morpheus_p90": 0.2703365087509155,
+        "morpheus_p99": 0.36069297790527344,
+        "robot_bottom3_mean": -0.016454510390758514,
+        "robot_top3_mean": 0.04951801896095276,
+        "robot_p99": 0.025820570066571236
+      }
+    },
+    "mouthShrugLower": {
+      "status": "ok",
+      "map_type": "positive_to_robot_negative",
+      "direct_target_enabled": true,
+      "neutral": {
+        "morpheus_value": 0.0,
+        "robot_delta": 0.0,
+        "selection": "global_zero_with_per_feature_deadzone"
+      },
+      "positive": {
+        "enabled": true,
+        "morpheus_deadzone": 0.021646689623594284,
+        "morpheus_high": 0.26058581471443176,
+        "robot_target_delta": -0.18877661228179932,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((x-deadzone)/(high-deadzone),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "negative": {
+        "enabled": false,
+        "morpheus_deadzone_abs": 0.01,
+        "morpheus_high_abs": 0.025890827178955078,
+        "robot_target_delta": 0.0,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((-x-deadzone_abs)/(high_abs-deadzone_abs),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "stats": {
+        "morpheus_p1": 0.00945704709738493,
+        "morpheus_p10": 0.03005126677453518,
+        "morpheus_p50": 0.0773184597492218,
+        "morpheus_p90": 0.15561266243457794,
+        "morpheus_p99": 0.2604660391807556,
+        "robot_bottom3_mean": -0.18877661228179932,
+        "robot_top3_mean": 0.07258716225624084,
+        "robot_p99": 0.021553829312324524
+      }
+    },
+    "mouthUpperUpLeft": {
+      "status": "weak_robot",
+      "map_type": "zero_only",
+      "direct_target_enabled": false,
+      "neutral": {
+        "morpheus_value": 0.0,
+        "robot_delta": 0.0,
+        "selection": "global_zero_with_per_feature_deadzone"
+      },
+      "positive": {
+        "enabled": false,
+        "morpheus_deadzone": 0.03054853342473507,
+        "morpheus_high": 0.28037402033805847,
+        "robot_target_delta": 0.0025772233493626118,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((x-deadzone)/(high-deadzone),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "negative": {
+        "enabled": false,
+        "morpheus_deadzone_abs": 0.01,
+        "morpheus_high_abs": 0.0051010544411838055,
+        "robot_target_delta": 0.0,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((-x-deadzone_abs)/(high_abs-deadzone_abs),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "stats": {
+        "morpheus_p1": 0.018898382782936096,
+        "morpheus_p10": 0.03870944306254387,
+        "morpheus_p50": 0.09308788925409317,
+        "morpheus_p90": 0.18848687410354614,
+        "morpheus_p99": 0.2803588807582855,
+        "robot_bottom3_mean": -1.8625041775521822e-05,
+        "robot_top3_mean": 0.0025772233493626118,
+        "robot_p99": 0.0013880259357392788
+      }
+    },
+    "mouthUpperUpRight": {
+      "status": "weak_robot",
+      "map_type": "zero_only",
+      "direct_target_enabled": false,
+      "neutral": {
+        "morpheus_value": 0.0,
+        "robot_delta": 0.0,
+        "selection": "global_zero_with_per_feature_deadzone"
+      },
+      "positive": {
+        "enabled": false,
+        "morpheus_deadzone": 0.031493790447711945,
+        "morpheus_high": 0.28071117401123047,
+        "robot_target_delta": 0.0014555053785443306,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((x-deadzone)/(high-deadzone),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "negative": {
+        "enabled": false,
+        "morpheus_deadzone_abs": 0.01,
+        "morpheus_high_abs": 0.0033390289172530174,
+        "robot_target_delta": 0.0,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((-x-deadzone_abs)/(high_abs-deadzone_abs),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "stats": {
+        "morpheus_p1": 0.019773200154304504,
+        "morpheus_p10": 0.039762530475854874,
+        "morpheus_p50": 0.0934314876794815,
+        "morpheus_p90": 0.18863250315189362,
+        "morpheus_p99": 0.2806924879550934,
+        "robot_bottom3_mean": -4.0224374970421195e-05,
+        "robot_top3_mean": 0.0014555053785443306,
+        "robot_p99": 0.0009756553336046636
+      }
+    },
+    "mouthLowerDownLeft": {
+      "status": "weak_robot",
+      "map_type": "zero_only",
+      "direct_target_enabled": false,
+      "neutral": {
+        "morpheus_value": 0.0,
+        "robot_delta": 0.0,
+        "selection": "global_zero_with_per_feature_deadzone"
+      },
+      "positive": {
+        "enabled": false,
+        "morpheus_deadzone": 0.059109076857566833,
+        "morpheus_high": 0.6316446661949158,
+        "robot_target_delta": 0.004754837602376938,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((x-deadzone)/(high-deadzone),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "negative": {
+        "enabled": false,
+        "morpheus_deadzone_abs": 0.01,
+        "morpheus_high_abs": 0.04007771983742714,
+        "robot_target_delta": 0.0,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((-x-deadzone_abs)/(high_abs-deadzone_abs),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "stats": {
+        "morpheus_p1": 0.02879512868821621,
+        "morpheus_p10": 0.07983647286891937,
+        "morpheus_p50": 0.23539626598358154,
+        "morpheus_p90": 0.47839319705963135,
+        "morpheus_p99": 0.6316341161727905,
+        "robot_bottom3_mean": -3.268058571848087e-05,
+        "robot_top3_mean": 0.004754837602376938,
+        "robot_p99": 0.0032381205819547176
+      }
+    },
+    "mouthLowerDownRight": {
+      "status": "ok",
+      "map_type": "positive_to_robot_positive",
+      "direct_target_enabled": true,
+      "neutral": {
+        "morpheus_value": 0.0,
+        "robot_delta": 0.0,
+        "selection": "global_zero_with_per_feature_deadzone"
+      },
+      "positive": {
+        "enabled": true,
+        "morpheus_deadzone": 0.05851953849196434,
+        "morpheus_high": 0.6238091588020325,
+        "robot_target_delta": 0.010651730000972748,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((x-deadzone)/(high-deadzone),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "negative": {
+        "enabled": false,
+        "morpheus_deadzone_abs": 0.01,
+        "morpheus_high_abs": 0.04015418887138367,
+        "robot_target_delta": 0.0,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((-x-deadzone_abs)/(high_abs-deadzone_abs),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "stats": {
+        "morpheus_p1": 0.028666159138083458,
+        "morpheus_p10": 0.07912056148052216,
+        "morpheus_p50": 0.23218408226966858,
+        "morpheus_p90": 0.47180354595184326,
+        "morpheus_p99": 0.6237550377845764,
+        "robot_bottom3_mean": -1.2508061445259955e-05,
+        "robot_top3_mean": 0.010651730000972748,
+        "robot_p99": 0.006282939575612545
+      }
+    },
+    "mouthLeft": {
+      "status": "ok",
+      "map_type": "positive_to_robot_positive",
+      "direct_target_enabled": true,
+      "neutral": {
+        "morpheus_value": 0.0,
+        "robot_delta": 0.0,
+        "selection": "global_zero_with_per_feature_deadzone"
+      },
+      "positive": {
+        "enabled": true,
+        "morpheus_deadzone": 0.005,
+        "morpheus_high": 0.06453096866607666,
+        "robot_target_delta": 0.04614602401852608,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((x-deadzone)/(high-deadzone),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "negative": {
+        "enabled": false,
+        "morpheus_deadzone_abs": 0.01,
+        "morpheus_high_abs": 0.026640281081199646,
+        "robot_target_delta": 0.0,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((-x-deadzone_abs)/(high_abs-deadzone_abs),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "stats": {
+        "morpheus_p1": -0.01397455483675003,
+        "morpheus_p10": 0.0002668584056664258,
+        "morpheus_p50": 0.01883222535252571,
+        "morpheus_p90": 0.0399603545665741,
+        "morpheus_p99": 0.06352311372756958,
+        "robot_bottom3_mean": -0.0014156826073303819,
+        "robot_top3_mean": 0.04614602401852608,
+        "robot_p99": 0.020543646067380905
+      }
+    },
+    "mouthRight": {
+      "status": "ok",
+      "map_type": "positive_to_robot_positive",
+      "direct_target_enabled": true,
+      "neutral": {
+        "morpheus_value": 0.0,
+        "robot_delta": 0.0,
+        "selection": "global_zero_with_per_feature_deadzone"
+      },
+      "positive": {
+        "enabled": true,
+        "morpheus_deadzone": 0.005,
+        "morpheus_high": 0.04202389344573021,
+        "robot_target_delta": 0.013312749564647675,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((x-deadzone)/(high-deadzone),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "negative": {
+        "enabled": false,
+        "morpheus_deadzone_abs": 0.01,
+        "morpheus_high_abs": 0.01876254379749298,
+        "robot_target_delta": 0.0,
+        "gamma": 1.0,
+        "clip_activation": true,
+        "formula": "a=clip((-x-deadzone_abs)/(high_abs-deadzone_abs),0,1)^gamma; target=a*robot_target_delta"
+      },
+      "stats": {
+        "morpheus_p1": -0.012137855403125286,
+        "morpheus_p10": -0.0025915761943906546,
+        "morpheus_p50": 0.009147068485617638,
+        "morpheus_p90": 0.02414029836654663,
+        "morpheus_p99": 0.04088914394378662,
+        "robot_bottom3_mean": -0.004481962416321039,
+        "robot_top3_mean": 0.013312749564647675,
+        "robot_p99": 0.005702874157577753
+      }
+    }
+  }
+}

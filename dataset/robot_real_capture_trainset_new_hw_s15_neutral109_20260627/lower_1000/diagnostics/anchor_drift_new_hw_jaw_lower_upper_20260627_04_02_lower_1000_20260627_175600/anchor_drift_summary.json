@@ -1,0 +1,66 @@
+{
+  "run_dir": "C:\\Users\\sshuser\\mapping\\dataset_capture\\runs\\new_hw_jaw_lower_upper_20260627_04\\new_hw_jaw_lower_upper_20260627_04_02_lower_1000",
+  "dataset_path": "C:\\Users\\sshuser\\mapping\\dataset_capture\\runs\\new_hw_jaw_lower_upper_20260627_04\\new_hw_jaw_lower_upper_20260627_04_02_lower_1000\\dataset.npz",
+  "output_dir": "C:\\Users\\sshuser\\mapping\\dataset_capture\\diagnostics\\anchor_drift_new_hw_jaw_lower_upper_20260627_04_02_lower_1000_20260627_175600",
+  "baseline": "mean(start anchors)",
+  "anchor_count": 9,
+  "start_anchor_count": 3,
+  "group_summary": {
+    "end": {
+      "count": 3,
+      "blend_l2_mean": 0.13881302873293558,
+      "blend_l2_max": 0.1551472693681717,
+      "blend_mean_abs_mean": 0.006351635170479615,
+      "landmark_mean_l2_mean": 0.002829225966706872,
+      "landmark_mean_l2_max": 0.003116416046395898
+    },
+    "middle": {
+      "count": 3,
+      "blend_l2_mean": 0.11344334483146667,
+      "blend_l2_max": 0.12696197628974915,
+      "blend_mean_abs_mean": 0.005591266633321841,
+      "landmark_mean_l2_mean": 0.001623677749497195,
+      "landmark_mean_l2_max": 0.0018069363432005048
+    },
+    "start": {
+      "count": 3,
+      "blend_l2_mean": 0.022007886941234272,
+      "blend_l2_max": 0.025275368243455887,
+      "blend_mean_abs_mean": 0.0012725436827167869,
+      "landmark_mean_l2_mean": 0.00038365086462969583,
+      "landmark_mean_l2_max": 0.0005285060033202171
+    }
+  },
+  "quality": {
+    "status": "ok",
+    "thresholds": {
+      "blend_mean_abs_warn": 0.012,
+      "blend_mean_abs_fail": 0.03,
+      "landmark_mean_l2_warn": 0.004,
+      "landmark_mean_l2_fail": 0.01,
+      "detection_rate_warn": 0.95,
+      "detection_rate_fail": 0.85
+    },
+    "max_blend_mean_abs": 0.007573642302304506,
+    "max_landmark_mean_l2": 0.003116416046395898,
+    "min_detection_rate": 1.0,
+    "detection_rate_fail": 0.85,
+    "reasons": [],
+    "recommendation_cn": "漂移在当前阈值内；训练时排除 anchor，主体样本可正常使用。"
+  },
+  "burst_stability_thresholds": {
+    "blend_std_mean_warn": 0.008,
+    "blend_std_mean_fail": 0.025,
+    "landmark_mean_l2_std_warn": 0.003,
+    "landmark_mean_l2_std_fail": 0.008
+  },
+  "training_filter": {
+    "csv_path": "C:\\Users\\sshuser\\mapping\\dataset_capture\\diagnostics\\anchor_drift_new_hw_jaw_lower_upper_20260627_04_02_lower_1000_20260627_175600\\sample_quality.csv",
+    "npz_path": "C:\\Users\\sshuser\\mapping\\dataset_capture\\diagnostics\\anchor_drift_new_hw_jaw_lower_upper_20260627_04_02_lower_1000_20260627_175600\\sample_quality.npz",
+    "trainable_samples": 1007,
+    "excluded_samples": 9,
+    "warn_weighted_samples": 0,
+    "notes": "训练时排除 anchor，并优先使用 quality_weight 作为样本权重；该权重合并 drift、检测率和 burst 内稳定性。"
+  },
+  "notes": "blendshape/landmark 漂移越小越好；middle/end anchor 相对 start baseline 的指标可用于判断长采集中的硬件或相机状态漂移。训练时建议读取 sample_quality.npz/csv，排除 anchor，并按 quality_weight 降权。"
+}

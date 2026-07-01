@@ -1,0 +1,32 @@
+{
+  "region": "baseline_scan",
+  "sample_count": 800,
+  "generated_at": "2026-06-27T20:44:00",
+  "filters": {
+    "keep_primary_sampling_mode_only": true,
+    "exclude_anchor_and_anchor_transition": true,
+    "use_train_mask": true,
+    "first_jaw_min_quality_weight": null
+  },
+  "sources": [
+    {
+      "run": "new_hw_full_20260627_01/new_hw_full_20260627_01_01_baseline_scan_800",
+      "run_name": "new_hw_full_20260627_01_01_baseline_scan_800",
+      "primary_mode": "local_scan",
+      "raw_rows": 812,
+      "selected_rows": 800,
+      "min_quality_weight": null,
+      "quality_source": "dataset_capture\\diagnostics\\anchor_drift_new_hw_full_20260627_01_01_baseline_scan_800_20260627_143759",
+      "note": ""
+    }
+  ],
+  "copied_diagnostics": [
+    {
+      "run_name": "new_hw_full_20260627_01_01_baseline_scan_800",
+      "diagnostics": {
+        "anchor_drift": "dataset_capture\\diagnostics\\anchor_drift_new_hw_full_20260627_01_01_baseline_scan_800_20260627_143759",
+        "alignment": "dataset_capture\\diagnostics\\alignment_new_hw_full_20260627_01_01_baseline_scan_800_20260627_143800"
+      }
+    }
+  ]
+}
